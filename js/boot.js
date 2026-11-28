@@ -12,7 +12,8 @@ function busy(form,on){const b=form.querySelector('button[type=submit],button:no
 $('#fMasuk').addEventListener('submit',async e=>{e.preventDefault();busy(e.target,true);msg('#mMsg','');try{await DB.masuk($('#mEmail').value.trim(),$('#mPass').value);await mulai()}catch(er){msg('#mMsg',er.message)}busy(e.target,false)});
 $('#fDaftar').addEventListener('submit',async e=>{e.preventDefault();const pass=$('#dPass').value;if(pass.length<6){msg('#dMsg','Kata sandi minimal 6 karakter.');return}busy(e.target,true);msg('#dMsg','');
  try{const r=await DB.daftar($('#dEmail').value.trim(),pass,{nama:$('#dNama').value.trim(),kampus:$('#dKampus').value.trim(),semester:parseInt($('#dSem').value)||null});
-  if(r.perluKonfirmasi){msg('#dMsg','Akun dibuat. Buka email Anda dan klik tautan konfirmasi, lalu kembali ke sini untuk masuk.',true)}else await mulai()}catch(er){msg('#dMsg',er.message)}busy(e.target,false)});
+  const email=$('#dEmail').value.trim();if(!r.perluKonfirmasi){try{await DB.keluar()}catch(x){}}
+  e.target.reset();tabAuth('masuk');$('#mEmail').value=email;$('#mPass').value='';$('#mPass').focus();msg('#mMsg','Akun berhasil dibuat. Silakan masuk dengan email dan kata sandi tadi.',true)}catch(er){msg('#dMsg',er.message)}busy(e.target,false)});
 $('#fLupa').addEventListener('submit',async e=>{e.preventDefault();busy(e.target,true);try{await DB.lupa($('#lEmail').value.trim());msg('#lMsg','Tautan sudah dikirim. Periksa kotak masuk atau folder spam.',true)}catch(er){msg('#lMsg',er.message)}busy(e.target,false)});
 $('#fBaru').addEventListener('submit',async e=>{e.preventDefault();busy(e.target,true);try{await DB.gantiSandi($('#nPass').value);recovery=false;history.replaceState(null,'',location.pathname);msg('#nMsg','Kata sandi tersimpan.',true);setTimeout(mulai,700)}catch(er){msg('#nMsg',er.message)}busy(e.target,false)});
 function formBaru(){show('auth');['fMasuk','fDaftar','fLupa'].forEach(f=>$('#'+f).hidden=true);$('#fBaru').hidden=false}
@@ -27,6 +28,7 @@ async function mulai(){if(started)return;if(recovery){formBaru();return}started=
  AH.go()}
 
 async function init(){
+ if(/GANTI/.test((window.AH_CONFIG||{}).url+(window.AH_CONFIG||{}).key)){show('auth');$('#auth').insertAdjacentHTML('afterbegin','<div class="err" style="margin:12px auto;max-width:720px">Situs belum dihubungkan ke Supabase. Isi url dan key di berkas js/config.js (lihat PANDUAN.md).</div>');return}
  if(!window.DB||!DB.ok){show('auth');$('#auth').insertAdjacentHTML('afterbegin','<div class="err" style="margin:12px auto;max-width:720px">Tidak dapat memuat layanan akun. Periksa koneksi internet lalu muat ulang halaman.</div>');return}
  DB.onAuth((ev,u)=>{if(ev==='PASSWORD_RECOVERY'){recovery=true;formBaru()}else if(ev==='SIGNED_OUT'&&started){location.reload()}});
  let u=null;try{u=await DB.init()}catch(e){}

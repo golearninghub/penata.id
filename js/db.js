@@ -7,7 +7,8 @@ window.DB=(function(){
   if(/Invalid login/i.test(m))return 'Email atau kata sandi salah.';
   if(/already registered|already exists/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk.';
   if(/Password should be/i.test(m))return 'Kata sandi minimal 6 karakter.';
-  if(/Email not confirmed/i.test(m))return 'Email belum dikonfirmasi. Buka tautan konfirmasi di email Anda.';
+  if(/Email not confirmed/i.test(m))return 'Akun belum aktif. Hubungi admin.';
+  if(/email rate limit/i.test(m))return 'Pendaftaran sedang dibatasi server. Admin perlu mematikan Confirm email di Supabase.';
   if(/rate limit/i.test(m))return 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.';
   if(/fetch|network/i.test(m))return 'Tidak dapat terhubung ke server. Periksa koneksi internet.';
   return m||'Terjadi kesalahan.'};
