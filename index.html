@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnesthHub · Ruang Belajar Penata Anestesi</title>
+<meta name="description" content="Ruang belajar mahasiswa keperawatan anestesiologi: materi, simulasi OSCE, responsi, askan, logbook, dan misi kamar operasi 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="boot" id="boot">Memuat AnesthHub…</div>
+
+<!-- MASUK / DAFTAR -->
+<div class="auth" id="auth" hidden>
+<div class="auth-art">
+<svg class="ecg" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 H160 l12-16 14 32 18-80 16 100 14-36 H360 q20-20 40 0 H520 l12-16 14 32 18-80 16 100 14-36 H800" fill="none" stroke="#34d399" stroke-width="3"/></svg>
+<h1>Ruang belajar penata anestesi</h1>
+<p>Semua yang dibutuhkan mahasiswa keperawatan anestesiologi dalam satu tempat.</p>
+<ul><li>Materi lengkap dengan sumber resmi</li><li>Simulasi OSCE, responsi, askan, dan logbook</li><li>Misi kamar operasi 3D dan main bersama teman</li><li>Diary dan catatan progres belajar</li></ul>
+</div>
+<div class="auth-form"><div class="auth-card">
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="masuk">Masuk</button><button role="tab" aria-selected="false" data-t="daftar">Daftar</button><button role="tab" aria-selected="false" data-t="lupa">Lupa sandi</button></div>
+<form id="fMasuk" class="card pad"><h2>Masuk</h2><label for="mEmail">Email</label><input id="mEmail" type="email" autocomplete="email" required><label for="mPass">Kata sandi</label><input id="mPass" type="password" autocomplete="current-password" required><div class="btns"><button type="submit" style="flex:1">Masuk</button></div><div id="mMsg"></div></form>
+<form id="fDaftar" class="card pad" hidden><h2>Buat akun</h2><label for="dNama">Nama lengkap</label><input id="dNama" required autocomplete="name"><div class="row"><div><label for="dKampus">Kampus</label><input id="dKampus"></div><div><label for="dSem">Semester</label><input id="dSem" type="number" min="1" max="10"></div></div><label for="dEmail">Email</label><input id="dEmail" type="email" autocomplete="email" required><label for="dPass">Kata sandi (minimal 6 karakter)</label><input id="dPass" type="password" minlength="6" autocomplete="new-password" required><div class="btns"><button type="submit" style="flex:1">Daftar</button></div><div id="dMsg"></div></form>
+<form id="fLupa" class="card pad" hidden><h2>Atur ulang kata sandi</h2><p class="muted">Kami kirim tautan pengaturan ulang ke email Anda.</p><label for="lEmail">Email</label><input id="lEmail" type="email" required><div class="btns"><button type="submit" style="flex:1">Kirim tautan</button></div><div id="lMsg"></div></form>
+<form id="fBaru" class="card pad" hidden><h2>Kata sandi baru</h2><label for="nPass">Kata sandi baru</label><input id="nPass" type="password" minlength="6" required><div class="btns"><button type="submit" style="flex:1">Simpan</button></div><div id="nMsg"></div></form>
+</div></div>
+</div>
+
+<!-- APLIKASI -->
+<div id="app" hidden>
+<aside class="side" id="side">
+<a class="brand" href="#beranda"><span class="logo"><svg width="20" height="14" viewBox="0 0 34 20" aria-hidden="true"><path d="M0 12h9l2-3 3 9 4-17 3 11h13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></span>AnesthHub</a>
+<div class="who" id="who"></div>
+<nav id="nav" aria-label="Menu utama"></nav>
+<button class="logout" id="btnKeluar">Keluar</button>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main">
+<div class="topbar"><button class="menu" id="menuBtn" aria-label="Buka menu">Menu</button>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="gsearch" placeholder="Cari materi, obat, alat, soal… (misalnya sugammadex)" aria-label="Pencarian" autocomplete="off"><div class="sres" id="sres" hidden></div></div></div>
+<main class="content">
+
+<section data-v="beranda">
+<div id="annBox"></div>
+<div class="hero">
+<div class="hero-l">
+<div><p class="eyebrow" id="greetSub"></p><h1 id="greet">Selamat datang</h1><p class="lead" id="today"></p></div>
+<div class="love" id="love"></div>
+<div class="card pad" id="lanjut"></div>
+<div class="vit">
+<div class="card vt"><span>Streak</span><b class="c1" id="vHR">0</b><small>hari beruntun</small></div>
+<div class="card vt"><span>Materi</span><b class="c2" id="vSP">0</b><small>persen selesai</small></div>
+<div class="card vt"><span>Menuju UKOM</span><b class="c3" id="vCO">–</b><small>hari lagi</small></div>
+<div class="card vt"><span>Belajar minggu ini</span><b class="c4" id="vRR">0</b><small>menit (diary)</small></div>
+</div>
+</div>
+<div class="glass stage" id="heroStage"><div class="cap"><div><b id="heroName">Laringoskop Macintosh</b><br><span>Geser untuk memutar</span></div><a class="btn ghost" href="#lab">Buka lab alat</a></div></div>
+</div>
+<div class="cta"><div><h2 style="margin:0 0 4px">Simulasi seperti aslinya</h2><p>Misi kamar operasi 3D, ujian OSCE dengan timer dan bel, responsi dengan penguji virtual, serta latihan askan dan logbook.</p></div><a class="btn" href="#misi">Mulai misi</a></div>
+<h2 style="margin-top:32px">Progres per tahap</h2>
+<div class="fase" id="faseProg"></div>
+<h2 style="margin-top:24px">Semua ruang belajar</h2>
+<div class="grid" id="tiles"></div>
+</section>
+
+<section data-v="materi" hidden><h1>Materi kepenataan anestesi</h1><p class="lead">Setiap topik memuat poin inti, data, contoh kasus, jebakan ujian, kendala di lapangan dan solusinya, serta sumber. Tandai topik yang sudah dipelajari untuk mencatat progres.</p><div class="chips" id="faseChips"></div><div id="topik"></div></section>
+
+<section data-v="data" hidden><h1>Data &amp; nilai normal</h1><p class="lead">Rujukan cepat yang sering ditanyakan saat ujian dan dipakai di kamar operasi.</p><div class="g3" id="dataNormal"></div></section>
+
+<section data-v="lab" hidden><h1>Lab alat anestesi</h1><p class="lead">Pilih alat, putar model 3D, lalu ketuk angka untuk mengenal setiap bagian. Bila admin sudah mengunggah foto asli, foto tampil di bawah model.</p>
+<div class="lab"><div class="card tools" id="tools"></div>
+<div><div class="glass stage" id="labStage"><div class="labbar"><button class="ghost" id="labLbl">Label: aktif</button><button class="ghost" id="labQ">Kualitas: tinggi</button><button class="ghost" id="labFull">Layar penuh</button></div></div><div class="card pad" id="alatInfo" style="margin-top:14px"></div></div></div></section>
+
+<section data-v="krisis" hidden><h1>Protokol krisis kamar operasi</h1><p class="lead">Langkah pertama selalu sama: <b>panggil bantuan, lapor dokter spesialis anestesi, beri O₂ 100%</b>.</p><div class="crisis" id="krisisBox"></div></section>
+
+<section data-v="misi" hidden><h1>Misi kamar operasi</h1><p class="lead">Seret untuk melihat sekeliling atau gunakan tombol panah, lalu klik benda untuk bertindak. Coba juga mode jelajah untuk mengenal setiap benda di ruangan.</p><div class="misiwrap" id="misiWrap"></div></section>
+
+<section data-v="osce" hidden><h1>Simulasi OSCE</h1><div id="osceRoot"></div></section>
+<section data-v="responsi" hidden><h1>Simulasi responsi</h1><div id="respRoot"></div></section>
+<section data-v="askan" hidden><h1>Simulasi asuhan kepenataan anestesi</h1><div id="askanRoot"></div></section>
+<section data-v="logsim" hidden><h1>Latihan menulis logbook</h1><div id="logsimRoot"></div></section>
+
+<section data-v="latihan" hidden><h1>Flashcard &amp; kuis UKOM</h1>
+<div class="chips" id="mode"><button aria-pressed="true" data-m="fc">Flashcard</button><button aria-pressed="false" data-m="kuis">Kuis</button><button aria-pressed="false" data-m="stat">Statistik</button></div>
+<div id="mFc"><div class="g2"><div><div class="glass fc" id="fc" tabindex="0" role="button" aria-label="Ketuk untuk membalik kartu"></div><div class="btns" id="fcBtns"></div></div><div class="card pad"><h3>Cara kerja</h3><p class="muted">Kartu yang ditandai <b>Hafal</b> naik kotak dan muncul makin jarang (1, 2, 4, 7, lalu 14 hari). Kartu <b>Belum</b> kembali ke kotak 1 (metode Leitner).</p><div id="boxes"></div></div></div></div>
+<div id="mKuis" hidden><div class="card pad" id="kuis"></div></div>
+<div id="mStat" hidden><div class="g2"><div class="card pad"><h3>Ketepatan per topik</h3><div id="stat"></div></div><div class="card pad"><h3>Hari belajar</h3><div id="hari"></div></div></div></div></section>
+
+<section data-v="game" hidden><h1>Game kuis</h1>
+<div class="games" id="gameMenu"><button data-g="sim" aria-pressed="true"><b>Simulasi tanda vital</b><span>Keputusan cepat untuk menjaga pasien stabil.</span></button><button data-g="tebak" aria-pressed="false"><b>Tebak alat 3D</b><span>Kenali alat dari bentuknya.</span></button><button data-g="kilat" aria-pressed="false"><b>Kuis kilat 60 detik</b><span>Kombo dan tiga nyawa.</span></button><button data-g="urut" aria-pressed="false"><b>Susun urutan</b><span>Urutkan langkah prosedur.</span></button></div>
+<div class="card pad" id="gameBox"></div></section>
+
+<section data-v="online" hidden><h1>Main bareng teman</h1><div id="onlineRoot"></div></section>
+<section data-v="peringkat" hidden><h1>Papan peringkat</h1><div id="rankRoot"></div></section>
+
+<section data-v="obat" hidden><h1>Obat anestesi &amp; dosis</h1>
+<div class="card pad"><div class="row"><div><label for="oBB">Berat badan (kg)</label><input id="oBB" type="number" inputmode="decimal" value="60" min="1"></div><div><label for="oTB">Tinggi badan (cm)</label><input id="oTB" type="number" inputmode="decimal" value="160" min="40"></div><div><label for="oJK">Jenis kelamin</label><select id="oJK"><option value="P">Perempuan</option><option value="L">Laki-laki</option></select></div></div><p class="small" id="oBasis" style="margin-top:10px"></p></div>
+<div class="chips" id="oChips"></div>
+<div class="card scroll"><table class="stack" id="oTab"><thead><tr><th>Obat</th><th>Dosis</th><th>Basis</th><th>Hasil</th><th>Volume</th><th>Catatan &amp; sumber</th></tr></thead><tbody></tbody></table></div>
+<div class="note">Untuk belajar. Dosis klinis selalu mengikuti instruksi dokter spesialis anestesi, kondisi pasien, dan sediaan rumah sakit.</div></section>
+
+<section data-v="hitung" hidden><h1>Kalkulator klinis</h1><div class="g2">
+<div class="card pad"><h3>Cairan rumatan &amp; defisit puasa</h3><div class="row"><div><label for="cBB">Berat badan (kg)</label><input id="cBB" type="number" value="25" inputmode="decimal"></div><div><label for="cJam">Lama puasa (jam)</label><input id="cJam" type="number" value="8" inputmode="decimal"></div></div><div class="res" id="cRes" style="margin-top:14px"></div><div class="kv" id="cKv"></div><p class="src" id="cSrc"></p></div>
+<div class="card pad"><h3>Volume darah &amp; perdarahan yang diizinkan</h3><div class="row"><div><label for="eBB">Berat badan (kg)</label><input id="eBB" type="number" value="60" inputmode="decimal"></div><div><label for="eKat">Kategori</label><select id="eKat"><option value="95">Bayi prematur (95 ml/kg)</option><option value="85">Neonatus aterm (85)</option><option value="80">Bayi (80)</option><option value="75">Anak (75)</option><option value="70">Pria dewasa (70)</option><option value="65" selected>Wanita dewasa (65)</option></select></div></div><div class="row"><div><label for="eH0">Hct awal (%)</label><input id="eH0" type="number" value="38" inputmode="decimal"></div><div><label for="eH1">Hct target terendah (%)</label><input id="eH1" type="number" value="27" inputmode="decimal"></div></div><div class="res" id="eRes" style="margin-top:14px"></div><div class="kv" id="eKv"></div></div>
+<div class="card pad"><h3>Infus obat (mcg/kg/menit ke ml/jam)</h3><label for="iObat">Obat</label><select id="iObat"></select><div class="row"><div><label for="iBB">BB (kg)</label><input id="iBB" type="number" value="60" inputmode="decimal"></div><div><label for="iDos">Dosis (mcg/kg/menit)</label><input id="iDos" type="number" step="0.01" inputmode="decimal"></div></div><div class="row"><div><label for="iMg">Jumlah obat (mg)</label><input id="iMg" type="number" inputmode="decimal"></div><div><label for="iMl">Dalam volume (ml)</label><input id="iMl" type="number" inputmode="decimal"></div></div><div class="res" id="iRes" style="margin-top:14px"></div><div class="kv" id="iKv"></div></div>
+<div class="card pad"><h3>Dosis maksimal anestetik lokal</h3><div class="row"><div><label for="lBB">BB (kg)</label><input id="lBB" type="number" value="60" inputmode="decimal"></div><div><label for="lObat">Obat</label><select id="lObat"><option value="lido">Lidokain</option><option value="bupi">Bupivakain</option><option value="ropi">Ropivakain</option></select></div></div><div class="row"><div><label for="lPct">Konsentrasi (%)</label><input id="lPct" type="number" step="0.025" value="2" inputmode="decimal"></div><div><label class="chk" style="margin-top:34px"><input type="checkbox" id="lAdr"> Dengan adrenalin</label></div></div><div class="res" id="lRes" style="margin-top:14px"></div><div class="kv" id="lKv"></div><p class="src" id="lSrc"></p></div>
+<div class="card pad"><h3>Pasien anak: ETT, LMA, estimasi BB</h3><div class="row"><div><label for="aU">Usia (tahun)</label><input id="aU" type="number" value="4" step="0.5" min="0" inputmode="decimal"></div><div><label for="aBB">BB aktual (kg, opsional)</label><input id="aBB" type="number" inputmode="decimal" placeholder="kosongkan untuk estimasi"></div></div><div class="res" id="aRes" style="margin-top:14px"></div><div class="kv" id="aKv"></div></div>
+<div class="card pad"><h3>BMI, berat ideal &amp; lean body weight</h3><div class="row"><div><label for="bBB">BB (kg)</label><input id="bBB" type="number" value="95" inputmode="decimal"></div><div><label for="bTB">TB (cm)</label><input id="bTB" type="number" value="165" inputmode="decimal"></div><div><label for="bJK">Jenis kelamin</label><select id="bJK"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div><div class="res" id="bRes" style="margin-top:14px"></div><div class="kv" id="bKv"></div><p class="src" id="bSrc"></p></div>
+</div></section>
+
+<section data-v="skor" hidden><h1>Skor &amp; klasifikasi</h1><div class="g2" id="skorBox"></div><h2 style="margin-top:28px">Tabel rujukan</h2><div id="refBox"></div></section>
+
+<section data-v="diary" hidden><h1>Diary &amp; progres belajar</h1><div id="diaryRoot"></div></section>
+<section data-v="logbook" hidden><h1>Logbook kasus saya</h1><div id="logbookRoot"></div></section>
+<section data-v="masukan" hidden><h1>Masukan untuk AnesthHub</h1><div id="masukanRoot"></div></section>
+
+<section data-v="profil" hidden><h1>Profil</h1><div class="g2">
+<form class="card pad" id="pfForm"><h3>Data diri</h3><label for="pfNama">Nama lengkap</label><input id="pfNama" required><div class="row"><div><label for="pfKampus">Kampus</label><input id="pfKampus"></div><div><label for="pfSem">Semester</label><input id="pfSem" type="number" min="1" max="10"></div></div><label for="ukom">Tanggal UKOM</label><input type="date" id="ukom"><label for="pfPesan">Pesan penyemangat pribadi (satu per baris, opsional)</label><textarea id="pfPesan"></textarea><div class="btns"><button type="submit">Simpan profil</button></div><p class="small" id="pfMsg"></p></form>
+<form class="card pad" id="pwForm"><h3>Ganti kata sandi</h3><label for="pw1">Kata sandi baru</label><input id="pw1" type="password" minlength="6" required><div class="btns"><button type="submit">Ganti kata sandi</button></div><p class="small" id="pwMsg"></p><p class="small">Email akun: <b id="pfEmail"></b></p></form>
+</div></section>
+
+<section data-v="sumber" hidden><h1>Sumber rujukan</h1><p class="lead">Semua materi, angka, dan dosis di situs ini merujuk ke sumber berikut. Pedoman dapat diperbarui; periksa versi terbaru dan ikuti SOP rumah sakit.</p><div id="srcList"></div></section>
+
+<section data-v="admin" hidden><h1>Panel admin</h1><div id="adminRoot"></div></section>
+
+</main>
+<footer class="content small" style="padding-top:0">AnesthHub adalah ruang belajar untuk pendidikan. Rujukan utama tetap buku ajar, pedoman resmi, dosen pembimbing, dan instruksi dokter spesialis anestesi.</footer>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/sumber.js"></script>
+<script src="js/materi.js"></script>
+<script src="js/latihan.js"></script>
+<script src="js/materi2.js"></script>
+<script src="js/alat3d.js"></script>
+<script src="js/misi.js"></script>
+<script src="js/konten2.js"></script>
+<script src="js/konten.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pribadi.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/online.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
